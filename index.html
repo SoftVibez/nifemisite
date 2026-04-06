@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nifemi Cyril | Astral Alchemist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- ✅ CORRECT: Link to external CSS file -->
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor-reticle"><div class="corner-tl"></div><div class="corner-br"></div><div id="cursor-dot"></div></div>
+<div id="handstars"></div>
+<canvas id="star-canvas"></canvas>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-logo">✦ ASTRAL</div>
+    <ul class="nav-links">
+        <li><a href="#" data-page="about" class="active">About</a></li>
+        <li><a href="#" data-page="work">Work</a></li>
+    </ul>
+    <div class="nav-avatar"><img src="https://picsum.photos/id/64/100/100" alt="NF"></div>
+</nav>
+
+<main>
+    <!-- About Page -->
+    <div id="about-page" class="page active">
+        <div class="hero">
+            <div class="hero-left">
+                <p class="hero-label">✦ Master Photographer</p>
+                <h1 class="hero-title">Nifemi<br>Cyril</h1>
+                <div class="hero-rule"></div>
+                <p class="hero-body" id="bio-text">Sculpting light across the digital void. Professional imagery for the bold, the visionary, and the celestial — a decade of chasing electric pulses and turning fleeting moments into eternal artifacts.</p>
+                <div class="stat-row">
+                    <div class="stat-pill"><strong id="stat1">45+</strong> Exhibitions</div>
+                    <div class="stat-pill"><strong id="stat2">120+</strong> Awards</div>
+                    <div class="stat-pill"><strong id="stat3">10</strong> Years</div>
+                </div>
+            </div>
+            <div class="portrait-wrap">
+                <div class="portrait-frame">
+                    <img id="portrait-img" src="https://picsum.photos/id/64/700/900" alt="Nifemi Cyril" class="portrait-img">
+                    <div class="portrait-badge">8K · Cinematic</div>
+                </div>
+            </div>
+        </div>
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="card-icon">✦</div>
+                <div class="card-title">The Alchemist</div>
+                <p class="card-body" id="alchemist-text">Photography is the art of catching ghosts of light. I blend documentary honesty with ethereal dreamscapes — each frame a heartbeat, a whisper, a memory carved in starlight.</p>
+                <div class="card-tags"><span class="tag">Portraiture</span><span class="tag">Fine Art</span><span class="tag">Experimental</span></div>
+            </div>
+            <div class="info-card">
+                <div class="card-icon">◎</div>
+                <div class="card-title">Vision</div>
+                <p class="card-body" id="vision-text">"I don't take photos. I borrow moments and return them as memories dipped in magic." Featured in Vogue Italia, British Journal of Photography, and beyond.</p>
+                <div class="card-tags"><span class="tag">Vogue Italia</span><span class="tag">BJP</span><span class="tag">International</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Work Page (Dynamic - loads from CMS) -->
+    <div id="work-page" class="page">
+        <div class="gallery-header">
+            <p class="gallery-eyebrow">✦ Portfolio Archive</p>
+            <h2 class="gallery-title">Celestial<br>Archives</h2>
+            <p class="gallery-sub">Hover each artifact to read the whisper — click to unveil the full project gallery.</p>
+        </div>
+        <div class="masonry" id="gallery-container">
+            <div style="text-align:center; padding: 3rem;">Loading gallery... ✦</div>
+        </div>
+        <div style="margin-top:5rem; text-align:center;">
+            <span style="font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.3em; border:1px solid var(--border); border-radius:100px; padding:0.6rem 1.8rem;">✦ Infinite Realms ✦</span>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-links"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">Contact</a></div>
+    <div class="footer-copy">© 2025 Nifemi Cyril — Astral Alchemist</div>
+</footer>
+
+<script>
+    // ========== LOAD DATA FROM CMS ==========
+    let projects = [];
+    
+    async function loadPortfolio() {
+        try {
+            const response = await fetch('/data/portfolio.json');
+            if (response.ok) {
+                projects = await response.json();
+            } else {
+                projects = getDefaultProjects();
+            }
+            renderGallery(projects);
+        } catch (error) {
+            console.log('Using default portfolio data');
+            projects = getDefaultProjects();
+            renderGallery(projects);
+        }
+    }
+    
+    function getDefaultProjects() {
+        return [
+            { id:1, title:"Ethereal Fracture", desc:"Double exposure & emotional abstraction. Neon veins over melancholic silhouette.", img:"https://picsum.photos/id/20/600/750", sub:["https://picsum.photos/id/22/800/1000","https://picsum.photos/id/26/800/1000","https://picsum.photos/id/29/800/1000"] },
+            { id:2, title:"Chrome Nebula", desc:"Liquid mercury and stardust. Macro alchemy reflecting infinite galaxies.", img:"https://picsum.photos/id/30/600/600", sub:["https://picsum.photos/id/34/800/1000","https://picsum.photos/id/38/800/1000","https://picsum.photos/id/42/800/1000"] },
+            { id:3, title:"The Alchemist", desc:"Studio portrait with metallic textures and mint green rim lighting.", img:"https://picsum.photos/id/64/600/800", sub:["https://picsum.photos/id/65/800/1000","https://picsum.photos/id/66/800/1000","https://picsum.photos/id/68/800/1000"] }
+        ];
+    }
+    
+    function renderGallery(projectsArray) {
+        const container = document.getElementById('gallery-container');
+        if (!container) return;
+        container.innerHTML = '';
+        
+        if (projectsArray.length === 0) {
+            container.innerHTML = '<div style="text-align:center; padding: 3rem;">No projects yet. Add some in the admin panel! ✦</div>';
+            return;
+        }
+        
+        projectsArray.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'g-card';
+            card.innerHTML = `
+                <div class="g-card-inner">
+                    <img src="${p.img}" alt="${p.title}" loading="lazy">
+                    <div class="g-overlay">
+                        <div class="g-overlay-title">${p.title}</div>
+                        <div class="g-overlay-desc">${p.desc.substring(0, 100)}${p.desc.length > 100 ? '...' : ''}</div>
+                        <div class="g-overlay-cta">↗ Open project</div>
+                    </div>
+                </div>
+                <div class="g-meta">
+                    <div>
+                        <div class="g-archive">Archive ${String(p.id).padStart(3,'0')}</div>
+                        <div class="g-title">${p.title}</div>
+                    </div>
+                    <div class="g-arrow">↗</div>
+                </div>`;
+            
+            card.addEventListener('click', () => openProject(p));
+            container.appendChild(card);
+        });
+    }
+    
+    function openProject(p) {
+        const w = window.open();
+        if (!w) { alert("Please allow pop-ups to view full project galleries."); return; }
+        const items = (p.sub || []).map(u => `<div class="gi"><img src="${u}" alt="" loading="lazy"></div>`).join('');
+        w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${p.title} — Nifemi Cyril</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+        <style>
+            *{margin:0;padding:0;box-sizing:border-box;}
+            body{background:#0e0019;color:#ede8f5;font-family:'DM Sans',sans-serif;padding:3rem;}
+            h1{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-style:italic;background:linear-gradient(135deg,#f0eaf8,#a8e6be);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;}
+            .sub{text-align:center;color:rgba(237,232,245,.5);margin:1rem auto 2rem;max-width:600px;}
+            .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto;}
+            .gi{border-radius:14px;overflow:hidden;border:1px solid rgba(168,230,190,.2);transition:transform .3s;}
+            .gi:hover{transform:translateY(-5px);border-color:rgba(168,230,190,.5);}
+            .gi img{width:100%;display:block;}
+            .back{position:fixed;bottom:2rem;right:2rem;background:rgba(168,230,190,.1);border:1px solid rgba(168,230,190,.4);border-radius:100px;padding:.7rem 1.6rem;color:#a8e6be;font-family:monospace;text-decoration:none;}
+        </style></head><body>
+        <h1>${p.title}</h1>
+        <p class="sub">${p.desc}</p>
+        <div class="grid">${items}</div>
+        <a href="#" onclick="window.close();return false;" class="back">⟵ Close Gallery</a>
+        </body></html>`);
+        w.document.close();
+    }
+    
+    // Page switching
+    const pages = { about: document.getElementById('about-page'), work: document.getElementById('work-page') };
+    document.querySelectorAll('[data-page]').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const target = link.dataset.page;
+            Object.entries(pages).forEach(([k,v]) => v.classList.toggle('active', k === target));
+            document.querySelectorAll('[data-page]').forEach(l => l.classList.toggle('active', l.dataset.page === target));
+        });
+    });
+    
+    // Initialize
+    loadPortfolio();
+    
+    // Stars animation
+    const canvas = document.getElementById('star-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [];
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    function initStars(n) { stars = Array.from({length: n}, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.5 + 0.3, alpha: Math.random() * 0.5 + 0.1, speed: 0.002 + Math.random() * 0.005, phase: Math.random() * Math.PI*2, dx: (Math.random()-0.5)*0.0002, dy: (Math.random()-0.5)*0.0002 })); }
+    function drawStars() { if(!ctx) return; ctx.clearRect(0,0,W,H); const t = Date.now(); for(let s of stars) { s.x += s.dx; s.y += s.dy; if(s.x<0) s.x=1; if(s.x>1) s.x=0; if(s.y<0) s.y=1; if(s.y>1) s.y=0; const twinkle = 0.5+0.5*Math.sin(t*s.speed+s.phase); const a = s.alpha * (0.5+0.5*twinkle); ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2); ctx.fillStyle = `rgba(210, 200, 245, ${a})`; ctx.shadowBlur = s.r*5; ctx.shadowColor = `rgba(168,230,190, ${a*0.7})`; ctx.fill(); } requestAnimationFrame(drawStars); }
+    window.addEventListener('resize', resize); resize(); initStars(380); drawStars();
+    
+    // Hand-drawn stars layer
+    const starSvgs = [
+        `<svg viewBox="0 0 40 40" fill="none"><path d="M20 4C20.5 12 20 16 20 20C20 24 20.5 28 20 36" stroke="currentColor" stroke-width="1.2"/><path d="M4 20C12 19.5 16 20 20 20C24 20 28 19.5 36 20" stroke="currentColor" stroke-width="1.2"/><path d="M7.5 7.5C12 13 16 17 20 20C24 23 28 27 32.5 32.5" stroke="currentColor" stroke-width="1"/><path d="M32.5 7.5C28 13 24 17 20 20C16 23 12 27 7.5 32.5" stroke="currentColor" stroke-width="1"/></svg>`,
+        `<svg viewBox="0 0 32 32" fill="none"><path d="M16 2C15.6 8 16.2 12 16 16C15.8 20 16.3 24 16 30" stroke="currentColor" stroke-width="1.3"/><path d="M2 16C8 15.7 12 16.3 16 16C20 15.7 24 16.2 30 16" stroke="currentColor" stroke-width="1.3"/></svg>`,
+        `<svg viewBox="0 0 36 36" fill="none"><path d="M18 3L21.5 13.5L33 13.5L23.5 20.5L27 31L18 24.5L9 31L12.5 20.5L3 13.5L14.5 13.5Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>`
+    ];
+    const starPositions = [
+        [3,8,28,0.2,0,7, '#c8f5d8',0],[92,5,22,0.18,1.2,8,'#d4d0d8',1],[8,35,18,0.15,2.5,9,'#a8e6be',2],[88,28,32,0.2,0.6,6,'#c8f5d8',0],
+        [50,3,16,0.14,3,10,'#d4d0d8',1],[18,65,24,0.18,1.5,7,'#a8e6be',2],[75,55,20,0.15,2.2,8,'#c8f5d8',0],[5,82,26,0.2,0.3,9,'#d4d0d8',1],
+        [95,72,18,0.16,3.2,7,'#a8e6be',2],[38,92,22,0.14,1.8,8,'#c8f5d8',0],[62,88,20,0.17,2.6,9,'#d4d0d8',1],[28,18,16,0.13,4,10,'#a8e6be',2]
+    ];
+    const starContainer = document.getElementById('handstars');
+    starPositions.forEach(([x,y,sz,op,delay,dur,color,idx]) => {
+        const starDiv = document.createElement('div');
+        starDiv.className = 'hstar';
+        starDiv.style.cssText = `left:${x}%; top:${y}%; width:${sz}px; height:${sz}px; color:${color}; animation-delay:${delay}s; animation-duration:${dur}s;`;
+        starDiv.innerHTML = starSvgs[idx % starSvgs.length];
+        starContainer.appendChild(starDiv);
+    });
+    
+    // Cursor reticle
+    const reticle = document.getElementById('cursor-reticle');
+    document.addEventListener('mousemove', e => { reticle.style.left = e.clientX + 'px'; reticle.style.top = e.clientY + 'px'; });
+    document.querySelectorAll('a, button, .g-card, .info-card, .nav-avatar, [data-page]').forEach(el => { 
+        el.addEventListener('mouseenter', () => reticle.classList.add('hovered')); 
+        el.addEventListener('mouseleave', () => reticle.classList.remove('hovered')); 
+    });
+</script>
+</body>
+</html>
